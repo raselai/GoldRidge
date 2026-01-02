@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@layer utilities {
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #DAA520 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-dark {
+    background: rgba(10, 6, 2, 0.75);
+    backdrop-filter: blur(20px);
+  }
+
+  .glass-darker {
+    background: rgba(10, 6, 2, 0.85);
+    backdrop-filter: blur(25px);
+  }
+
+  .nav-pill-gradient {
+    background: linear-gradient(135deg, #C8911C 0%, #D4AF37 50%, #B8941E 100%);
+  }
+
+  .nav-pill-active {
+    background: linear-gradient(135deg, #D4AF37 0%, #FFD700 50%, #D4AF37 100%);
+  }
+
+  .cta-gradient {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFBF00 100%);
+  }
+
+  .text-shadow-gold {
+    text-shadow: 0 4px 30px rgba(255, 215, 0, 0.4);
+  }
+
+  .text-shadow-dark {
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* Custom animations and effects */
+@layer components {
+  .hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .dark-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(10, 6, 2, 0.95) 0%,
+      rgba(10, 6, 2, 0.85) 25%,
+      rgba(43, 29, 14, 0.6) 45%,
+      rgba(43, 29, 14, 0.3) 60%,
+      transparent 80%
+    );
+    backdrop-filter: blur(2px);
+  }
+
+  .heat-glow {
+    position: absolute;
+    right: -10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60%;
+    height: 80%;
+    background: radial-gradient(
+      ellipse at center,
+      #FFE55C 0%,
+      #FFBF00 15%,
+      #FFA500 30%,
+      #DAA520 50%,
+      transparent 70%
+    );
+    filter: blur(60px);
+    opacity: 0.9;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Remove default focus outline, will add custom one */
+*:focus {
+  outline: none;
+}
+
+/* Keyboard navigation support */
+body.keyboard-nav *:focus {
+  outline: 3px solid #FFD700;
+  outline-offset: 4px;
+}
